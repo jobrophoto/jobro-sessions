@@ -77,13 +77,6 @@ export const photos = [
     src: "/photos/portrait-11.jpg",
   },
   {
-    id: 22,
-    title: "Missing, cover art",
-    category: "PORTRAITS",
-    date: "2026",
-    src: "/photos/albumcover-01.jpg",
-  },
-  {
     id: 12,
     title: "Apple-1",
     category: "PRODUCT",
@@ -152,5 +145,12 @@ export const photos = [
     category: "PRODUCT",
     date: "May 2026",
     src: "/photos/product-10.jpg",
+  },
+  {
+    id: 22,
+    title: "Album: MISSING",
+    category: "PRODUCT",
+    date: "May 2026",
+    src: "/photos/albumcover-01.jpg",
   },
 ];

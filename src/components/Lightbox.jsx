@@ -23,7 +23,7 @@ function Lightbox({
 
   return (
     <div className="lightbox">
-      <button className="lightbox__close" onClick={onClose}>
+      <button className="lightbox__close" onClick={onClose} aria-label="Close">
         x
       </button>
       <p>
@@ -32,19 +32,30 @@ function Lightbox({
       <button
         className="lightbox__star"
         onClick={() => onToggleFavorite(photo.id)}
+        aria-label={
+          favorites.includes(photo.id) ? "remove from saved" : "Save photo"
+        }
       >
         {favorites.includes(photo.id) ? "★" : "☆"}
       </button>
-      <div className="lightbox__image">IMAGE</div>
+      <img className="lightbox__image" src={photo.src} alt={photo.title} />
       <h2>{photo.title}</h2>
       <p>
         {photo.date} · {photo.category}
       </p>
       <div className="lightbox__arrows">
-        <button className="lightbox__nav" onClick={onPrev}>
+        <button
+          className="lightbox__nav"
+          onClick={onPrev}
+          aria-label="Previous photo"
+        >
           &lt;
         </button>
-        <button className="lightbox__nav" onClick={onNext}>
+        <button
+          className="lightbox__nav"
+          onClick={onNext}
+          aria-label="Next photo"
+        >
           &gt;
         </button>
       </div>
