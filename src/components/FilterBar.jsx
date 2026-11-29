@@ -1,4 +1,4 @@
-const categories = ["ALL", "PORTRAITS", "BRAND", "PRODUCT"];
+const categories = ["ALL", "PORTRAITS", "PRODUCT"];
 
 function FilterBar({ active, onChange }) {
   return (
