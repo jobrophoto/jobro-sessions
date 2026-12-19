@@ -24,7 +24,7 @@ function Lightbox({
   return (
     <div className="lightbox">
       <button className="lightbox__close" onClick={onClose} aria-label="Close">
-        x
+        ×
       </button>
       <p>
         {index + 1} / {photos.length}
@@ -33,7 +33,7 @@ function Lightbox({
         className="lightbox__star"
         onClick={() => onToggleFavorite(photo.id)}
         aria-label={
-          favorites.includes(photo.id) ? "remove from saved" : "Save photo"
+          favorites.includes(photo.id) ? "Remove from saved" : "Save photo"
         }
       >
         {favorites.includes(photo.id) ? "★" : "☆"}
@@ -49,14 +49,32 @@ function Lightbox({
           onClick={onPrev}
           aria-label="Previous photo"
         >
-          &lt;
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              d="M15 5l-7 7 7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
         <button
           className="lightbox__nav"
           onClick={onNext}
           aria-label="Next photo"
         >
-          &gt;
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path
+              d="M9 5l7 7-7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
       </div>
     </div>

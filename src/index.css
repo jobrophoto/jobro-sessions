@@ -326,12 +326,12 @@ label {
 .lightbox {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.95);
+  z-index: 100;
+  background: rgba(19, 19, 19, 0.95);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  padding: 64px 24px 32px;
 }
 
 .lightbox__close,
@@ -356,29 +356,42 @@ label {
 }
 
 .lightbox__image {
-  display: flex;
+  flex: 1;
+  min-height: 0;
   max-width: 100%;
-  max-height: 70vh;
   object-fit: contain;
-  margin: 0 auto;
 }
 
 .lightbox__arrows {
   display: flex;
-  gap: 12px;
-  justify-content: space-between;
-  width: min(345px, 90vw);
+  gap: 48px;
+  margin-top: 16px;
+}
+
+.lightbox h2 {
+  margin: 20px 0 4px;
+  font-size: 20px;
+}
+
+.lightbox p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .lightbox__nav {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   background: none;
   color: var(--text);
   border: 1px solid var(--text-muted);
-  border-radius: 10px;
+  border-radius: 10%;
   font-size: 20px;
   cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .visually-hidden {
