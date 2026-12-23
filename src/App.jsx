@@ -5,11 +5,12 @@ import Lightbox from "./components/Lightbox";
 import { photos } from "./data/photos";
 import BookingFlow from "./components/BookingFlow";
 import logo from "./assets/logo.svg";
+import Hero from "./components/Hero";
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("ALL");
   const [openIndex, setOpenIndex] = useState(null);
-  const [view, setView] = useState("archive");
+  const [view, setView] = useState("home");
   const [favorites, setFavorites] = useState(() => {
     const saved = localStorage.getItem("favorites");
     return saved ? JSON.parse(saved) : [];
@@ -49,10 +50,10 @@ function App() {
       <h1 className="visually-hidden">JOBRO SESSIONS</h1>
       <button
         className="logo-button"
-        onClick={() => setView("archive")}
-        aria-label="JOBRO SESSIONS, go to the archive"
+        onClick={() => setView("home")}
+        aria-label="JOBRO SESSIONS, go to the home page"
       >
-        <img className="logo" src={logo} alt="JOBRO" height="32" />
+        <img className="logo" src={logo} alt="" height="32" />
       </button>
       <nav className="nav">
         <button
@@ -73,7 +74,14 @@ function App() {
         </button>
       </nav>
 
-      {view === "archive" ? (
+      {view === "home" && (
+        <Hero
+          onBook={() => setView("book")}
+          onViewWork={() => setView("archive")}
+        />
+      )}
+
+      {view === "archive" && (
         <>
           <p>The Archive</p>
           <p>Saved: {favorites.length}</p>
@@ -96,7 +104,9 @@ function App() {
             />
           )}
         </>
-      ) : (
+      )}
+
+      {view === "book" && (
         <BookingFlow favorites={favorites} onDone={() => setView("archive")} />
       )}
     </main>
