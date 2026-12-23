@@ -26,7 +26,7 @@ function Lightbox({
       <button className="lightbox__close" onClick={onClose} aria-label="Close">
         ×
       </button>
-      <p>
+      <p className="lightbox__count">
         {index + 1} / {photos.length}
       </p>
       <button

@@ -394,6 +394,10 @@ label {
   justify-content: center;
 }
 
+.lightbox__count {
+  margin: 0 0 12px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
