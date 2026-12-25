@@ -471,3 +471,42 @@ label {
   color: var(--text-muted);
   font-size: 14px;
 }
+
+.featured {
+  padding: 48px 0 24px;
+}
+
+.featured__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.featured__title {
+  margin: 0;
+  font-size: 32px;
+}
+
+.featured__row {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+
+.featured__card {
+  flex: none;
+  width: 240px;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.featured__card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+}

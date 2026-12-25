@@ -6,6 +6,7 @@ import { photos } from "./data/photos";
 import BookingFlow from "./components/BookingFlow";
 import logo from "./assets/logo.svg";
 import Hero from "./components/Hero";
+import FeaturedWork from "./components/FeaturedWork";
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("ALL");
@@ -19,6 +20,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("favorites", JSON.stringify(favorites));
   }, [favorites]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
 
   const visiblePhotos =
     activeCategory === "ALL"
@@ -75,10 +80,17 @@ function App() {
       </nav>
 
       {view === "home" && (
-        <Hero
-          onBook={() => setView("book")}
-          onViewWork={() => setView("archive")}
-        />
+        <>
+          <Hero
+            onBook={() => setView("book")}
+            onViewWork={() => setView("archive")}
+          />
+          <FeaturedWork
+            photos={photos.slice(0, 5)}
+            total={photos.length}
+            onViewAll={() => setView("archive")}
+          />
+        </>
       )}
 
       {view === "archive" && (

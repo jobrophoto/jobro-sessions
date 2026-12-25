@@ -7,7 +7,7 @@ function Hero({ onBook, onViewWork }) {
         alt="guitarist portrait"
       />
       <div className="hero__text">
-        <h1 className="hero__title">JOBRO SESSION</h1>
+        <h1 className="hero__title">JOBRO SESSIONS</h1>
         <p className="hero__tagline">PORTRAIT / PRODUCT / COVER ART</p>
         <div className="hero__actions">
           <button className="button button--primary" onClick={onBook}>
