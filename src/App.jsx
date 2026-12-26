@@ -7,6 +7,8 @@ import BookingFlow from "./components/BookingFlow";
 import logo from "./assets/logo.svg";
 import Hero from "./components/Hero";
 import FeaturedWork from "./components/FeaturedWork";
+import About from "./components/About";
+import Footer from "./components/Footer";
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("ALL");
@@ -90,6 +92,7 @@ function App() {
             total={photos.length}
             onViewAll={() => setView("archive")}
           />
+          <About />
         </>
       )}
 
@@ -121,6 +124,7 @@ function App() {
       {view === "book" && (
         <BookingFlow favorites={favorites} onDone={() => setView("archive")} />
       )}
+      <Footer />
     </main>
   );
 }
