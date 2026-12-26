@@ -5,7 +5,7 @@ function Footer() {
         <nav className="footer__links" aria-label="Contact">
           <a href="mailto:jobrophotodesign@gmail.com">EMAIL</a>
           <a
-            href="https://www.instagram.com/j.o_b.r.o_photography/"
+            href="https://www.instagram.com/jobrophotodesign/"
             target="_blank"
             rel="noreferrer"
           >

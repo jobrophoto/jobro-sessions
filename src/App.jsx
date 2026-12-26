@@ -32,6 +32,18 @@ function App() {
       ? photos
       : photos.filter((photo) => photo.category === activeCategory);
 
+  const featuredTitles = [
+    "Denim and hoodie",
+    "Omega Speedmaster",
+    "Backlit profile",
+    "Prince striped bolero",
+    "Amp and guitar",
+  ];
+
+  const featured = featuredTitles
+    .map((title) => photos.find((photo) => photo.title === title))
+    .filter(Boolean);
+
   function handleSelect(id) {
     setOpenIndex(visiblePhotos.findIndex((photo) => photo.id === id));
   }
@@ -91,7 +103,7 @@ function App() {
         <>
           <Hero onBook={() => setView("book")} />
           <FeaturedWork
-            photos={photos.slice(0, 5)}
+            photos={featured}
             total={photos.length}
             onViewAll={() => setView("archive")}
           />
@@ -125,8 +137,14 @@ function App() {
       )}
 
       {view === "book" && (
-        <BookingFlow favorites={favorites} onDone={() => setView("archive")} />
+        <div className="page--narrow">
+          <BookingFlow
+            favorites={favorites}
+            onDone={() => setView("archive")}
+          />
+        </div>
       )}
+
       <Footer />
     </main>
   );
