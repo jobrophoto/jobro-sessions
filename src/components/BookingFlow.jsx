@@ -66,7 +66,7 @@ function BookingFlow({ favorites, onDone }) {
       errors.lastName = "Enter your last name.";
     if (booking.email.trim() === "") {
       errors.email = "Enter your email so I can reply.";
-    } else if (!booking.email.includes("@") || !booking.email.includes(".")) {
+    } else if (!/^\S+@\S+\.\S+$/.test(booking.email)) {
       errors.email = "That email doesn't look right.";
     }
     return errors;
@@ -336,7 +336,8 @@ function BookingFlow({ favorites, onDone }) {
             <div className="shots">
               {savedPhotos.map((photo) => (
                 <div key={photo.id} className="shot">
-                  {photo.title}
+                  <img src={photo.src} alt="" />
+                  <span>{photo.title}</span>
                 </div>
               ))}
             </div>
