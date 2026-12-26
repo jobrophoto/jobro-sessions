@@ -426,12 +426,14 @@ label {
 }
 
 .hero {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
   position: relative;
-  min-height: 80vh;
   display: flex;
   align-items: flex-end;
+  justify-content: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 90vh;
+  text-align: center;
 }
 
 .hero__image {
@@ -456,9 +458,10 @@ label {
   padding: 24px;
 }
 
-.hero__action {
+.hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
@@ -559,4 +562,39 @@ label {
   margin: 24px 0 0;
   color: var(--text-muted);
   font-size: 12px;
+}
+
+.site-header--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px var(--margin);
+}
+
+.site-header--overlay .logo-button {
+  margin-bottom: 0;
+}
+
+.site-header--overlay .nav {
+  padding: 4px;
+  gap: 4px;
+  background: rgba(19, 19, 19, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.site-header--overlay .nav__link {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border-bottom: none;
+}
+
+.site-header--overlay .nav__link--active {
+  background: var(--text);
+  color: var(--bg);
 }

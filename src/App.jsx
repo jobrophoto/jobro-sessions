@@ -55,38 +55,41 @@ function App() {
   return (
     <main>
       <h1 className="visually-hidden">JOBRO SESSIONS</h1>
-      <button
-        className="logo-button"
-        onClick={() => setView("home")}
-        aria-label="JOBRO SESSIONS, go to the home page"
+      <header
+        className={
+          view === "home" ? "site-header site-header--overlay" : "site-header"
+        }
       >
-        <img className="logo" src={logo} alt="" height="32" />
-      </button>
-      <nav className="nav">
         <button
-          className={
-            view === "archive" ? "nav__link nav__link--active" : "nav__link"
-          }
-          onClick={() => setView("archive")}
+          className="logo-button"
+          onClick={() => setView("home")}
+          aria-label="JOBRO SESSIONS, go to the home page"
         >
-          WORK
+          <img className="logo" src={logo} alt="" height="32" />
         </button>
-        <button
-          className={
-            view === "book" ? "nav__link nav__link--active" : "nav__link"
-          }
-          onClick={() => setView("book")}
-        >
-          BOOK
-        </button>
-      </nav>
+        <nav className="nav">
+          <button
+            className={
+              view === "archive" ? "nav__link nav__link--active" : "nav__link"
+            }
+            onClick={() => setView("archive")}
+          >
+            WORK
+          </button>
+          <button
+            className={
+              view === "book" ? "nav__link nav__link--active" : "nav__link"
+            }
+            onClick={() => setView("book")}
+          >
+            BOOK
+          </button>
+        </nav>
+      </header>
 
       {view === "home" && (
         <>
-          <Hero
-            onBook={() => setView("book")}
-            onViewWork={() => setView("archive")}
-          />
+          <Hero onBook={() => setView("book")} />
           <FeaturedWork
             photos={photos.slice(0, 5)}
             total={photos.length}

@@ -1,4 +1,4 @@
-function Hero({ onBook, onViewWork }) {
+function Hero({ onBook }) {
   return (
     <section className="hero">
       <img
@@ -12,9 +12,6 @@ function Hero({ onBook, onViewWork }) {
         <div className="hero__actions">
           <button className="button button--primary" onClick={onBook}>
             BOOK A SESSION
-          </button>
-          <button className="button button--secondary" onClick={onViewWork}>
-            VIEW THE WORK
           </button>
         </div>
       </div>
