@@ -113,8 +113,8 @@ function App() {
 
       {view === "archive" && (
         <>
-          <p>The Archive</p>
-          <p>Saved: {favorites.length}</p>
+          <h2 className="page-title">THE ARCHIVE</h2>
+          <p className="page-meta">SAVED: {favorites.length}</p>
           <FilterBar active={activeCategory} onChange={setActiveCategory} />
           <PhotoGrid
             photos={visiblePhotos}

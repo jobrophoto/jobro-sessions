@@ -120,7 +120,7 @@ function BookingFlow({ favorites, onDone }) {
 
   return (
     <section>
-      <h2>BOOK A SESSION</h2>
+      <h2 className="page-title">BOOK A SESSION</h2>
       <div className="progress">
         <span className="progress__count">0{step} / 04</span>
         <div className="progress__bar">

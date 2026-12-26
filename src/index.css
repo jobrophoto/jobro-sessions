@@ -591,7 +591,7 @@ label {
   font-size: 12px;
 }
 
-.site-header--overlay {
+.site-header.site-header--overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -603,11 +603,18 @@ label {
   padding: 16px var(--margin);
 }
 
-.site-header--overlay .logo-button {
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 24px;
+}
+
+.site-header .logo-button {
   margin-bottom: 0;
 }
 
-.site-header--overlay .nav {
+.site-header .nav {
   padding: 4px;
   gap: 4px;
   background: rgba(19, 19, 19, 0.6);
@@ -615,13 +622,13 @@ label {
   border-radius: 999px;
 }
 
-.site-header--overlay .nav__link {
+.site-header .nav__link {
   padding: 8px 14px;
   border-radius: 999px;
   border-bottom: none;
 }
 
-.site-header--overlay .nav__link--active {
+.site-header .nav__link-active {
   background: var(--text);
   color: var(--bg);
 }
@@ -629,6 +636,21 @@ label {
 .page--narrow {
   max-width: 720px;
   margin: 0 auto;
+}
+
+.page-title {
+  margin: 16px 0 8px;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.page-meta {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 
 @media (min-width: 1024px) {
@@ -642,7 +664,7 @@ label {
     gap: 24px;
   }
 
-  .site-header--overlay {
+  .site-header.site-header--overlay {
     padding: 24px 56px;
   }
 
@@ -727,5 +749,9 @@ label {
 
   .footer__links {
     gap: 32px;
+  }
+
+  .page-title {
+    font-size: 80px;
   }
 }
