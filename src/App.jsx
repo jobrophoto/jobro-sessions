@@ -79,7 +79,7 @@ function App() {
         >
           <img className="logo" src={logo} alt="" height="32" />
         </button>
-        <nav className="nav">
+        <nav className="nav" data-active={view}>
           <button
             className={
               view === "archive" ? "nav__link nav__link--active" : "nav__link"
