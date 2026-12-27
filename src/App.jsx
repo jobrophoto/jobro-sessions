@@ -9,6 +9,7 @@ import Hero from "./components/Hero";
 import FeaturedWork from "./components/FeaturedWork";
 import About from "./components/About";
 import Footer from "./components/Footer";
+import Reveal from "./components/Reveal";
 
 function App() {
   const [activeCategory, setActiveCategory] = useState("ALL");
@@ -113,10 +114,13 @@ function App() {
 
       {view === "archive" && (
         <>
-          <h2 className="page-title">THE ARCHIVE</h2>
-          <p className="page-meta">SAVED: {favorites.length}</p>
+          <Reveal>
+            <h2 className="page-title">THE ARCHIVE</h2>
+            <p className="page-meta">SAVED: {favorites.length}</p>
+          </Reveal>
           <FilterBar active={activeCategory} onChange={setActiveCategory} />
           <PhotoGrid
+            key={activeCategory}
             photos={visiblePhotos}
             onSelect={handleSelect}
             favorites={favorites}
